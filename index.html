@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  <link rel="stylesheet" href="./style.css">
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Portfolio - Shivpal S</title>
+
+  <style>
+
+    /* ===== Global Styles ===== */
+
+    body {
+
+      font-family: Arial, sans-serif;
+
+      margin: 0;
+
+      padding: 0;
+
+      background: #f4f7fa;
+
+      color: #333;
+
+    }
+
+    header {
+
+      background: #2c3e50;
+
+      color: white;
+
+      text-align: center;
+
+      padding: 2rem 1rem;
+
+    }
+
+    header h1 {
+
+      margin: 0;
+
+      font-size: 2.5rem;
+
+      animation: fadeInDown 1.5s ease;
+
+    }
+
+    header p {
+
+      font-size: 1.2rem;
+
+      margin-top: .5rem;
+
+      animation: fadeInUp 2s ease;
+
+    }
+
+    /* ===== Animations ===== */
+
+    @keyframes fadeInDown {
+
+      from { opacity: 0; transform: translateY(-30px); }
+
+      to { opacity: 1; transform: translateY(0); }
+
+    }
+
+    @keyframes fadeInUp {
+
+      from { opacity: 0; transform: translateY(30px); }
+
+      to { opacity: 1; transform: translateY(0); }
+
+    }
+
+    /* ===== Section Styling ===== */
+
+    section {
+
+      padding: 2rem 10%;
+
+      opacity: 0;
+
+      transform: translateY(40px);
+
+      transition: all 1s ease;
+
+    }
+
+    section.show {
+
+      opacity: 1;
+
+      transform: translateY(0);
+
+    }
+
+    h2 {
+
+      color: #2c3e50;
+
+      margin-bottom: 1rem;
+
+      border-bottom: 3px solid #2c3e50;
+
+      display: inline-block;
+
+      padding-bottom: .3rem;
+
+    }
+
+    /* ===== About Section ===== */
+
+    .about {
+
+      background: #fff;
+
+      padding: 2rem;
+
+      border-radius: 12px;
+
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+
+      margin: 2rem auto;
+
+      max-width: 800px;
+
+      text-align: center;
+
+    }
+
+    .typing {
+
+      font-size: 1.1rem;
+
+      line-height: 1.6;
+
+      color: #555;
+
+      display: inline-block;
+
+      border-right: 2px solid #2c3e50;
+
+      white-space: nowrap;
+
+      overflow: hidden;
+
+    }
+
+    /* ===== Timeline ===== */
+
+    .timeline {
+
+      position: relative;
+
+      margin: 2rem 0;
+
+      padding-left: 40px;
+
+    }
+
+    .timeline::before {
+
+      content: "";
+
+      position: absolute;
+
+      left: 15px;
+
+      top: 0;
+
+      bottom: 0;
+
+      width: 5px;
+
+      background: #2c3e50;
+
+    }
+
+    .timeline-item {
+
+      margin-bottom: 2rem;
+
+      position: relative;
+
+    }
+
+    .timeline-item::before {
+
+      content: "";
+
+      position: absolute;
+
+      left: -1px;
+
+      background: #2c3e50;
+
+      border-radius: 50%;
+
+      height: 20px;
+
+      width: 20px;
+
+      top: 5px;
+
+    }
+
+    .timeline-item h3 {
+
+      margin: 0;
+
+      font-size: 1.2rem;
+
+      color: #34495e;
+
+    }
+
+    .timeline-item span {
+
+      font-size: 0.9rem;
+
+      color: #777;
+
+    }
+
+    /* ===== Skills Section ===== */
+
+    .skills {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+
+      gap: 1rem;
+
+      margin-top: 1rem;
+
+    }
+
+    .skill {
+
+      background: #fff;
+
+      padding: 1rem;
+
+      text-align: center;
+
+      border-radius: 10px;
+
+      box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+
+      transition: transform 0.3s, background 0.3s, color 0.3s;
+
+    }
+
+    .skill:hover {
+
+      transform: translateY(-5px);
+
+      background: #2c3e50;
+
+      color: white;
+
+    }
+
+    /* ===== Contact Section ===== */
+
+    .contact {
+
+      text-align: center;
+
+      margin-top: 2rem;
+
+    }
+
+    .contact p {
+
+      font-size: 1.1rem;
+
+      margin: .5rem 0;
+
+    }
+
+    .contact a {
+
+      color: #2c3e50;
+
+      text-decoration: none;
+
+      font-weight: bold;
+
+    }
+
+    .contact a:hover {
+
+      text-decoration: underline;
+
+    }
+
+    /* ===== Footer ===== */
+
+    footer {
+
+      text-align: center;
+
+      padding: 1rem;
+
+      background: #2c3e50;
+
+      color: white;
+
+      margin-top: 2rem;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ===== Header ===== -->
+
+  <header>
+
+    <h1>Shivpal S</h1>
+
+    <p>Welcome to my Digital Portfolio</p>
+
+  </header>
+
+  <!-- ===== About Section ===== -->
+
+  <section class="about hidden">
+
+    <h2>About Me</h2>
+
+    <p class="typing" id="typing-text"></p>
+
+  </section>
+
+  <!-- ===== Education Section ===== -->
+
+  <section class="hidden">
+
+    <h2>Education</h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+
+        <h3>Bachelor of Technology in Computer Science</h3>
+
+        <span>2021 - 2025 | XYZ University</span>
+
+      </div>
+
+      <div class="timeline-item">
+
+        <h3>Higher Secondary Education</h3>
+
+        <span>2019 - 2021 | ABC School</span>
+
+      </div>
+
+      <div class="timeline-item">
+
+        <h3>Secondary School Education</h3>
+
+        <span>2018 - 2019 | DEF School</span>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ===== Skills Section ===== -->
+
+  <section class="hidden">
+
+    <h2>Skills</h2>
+
+    <div class="skills">
+
+      <div class="skill">HTML</div>
+
+      <div class="skill">CSS</div>
+
+      <div class="skill">JavaScript</div>
+
+      
+
+    </div>
+
+  </section>
+
+  <!-- ===== Contact Section ===== -->
+
+  <section class="contact hidden">
+
+    <h2>Contact Me</h2>
+
+    <p>If you'd like to get in touch, feel free to send me an email:</p>
+
+    <p><a href="mailto:shivpal@example.com">shivpal@example.com</a></p>
+
+  </section>
+
+  <!-- ===== Footer ===== -->
+
+  <footer>
+
+    <p>© 2025 Shivpal S | All Rights Reserved</p>
+
+  </footer>
+
+  <!-- ===== JavaScript ===== -->
+
+  <script>
+
+    // Typing effect for About Me section
+
+    const text = "Hi, I'm Shivpal S, a passionate student exploring web development and design. I love creating clean, responsive websites and learning new technologies every day.";
+
+    const typingElement = document.getElementById("typing-text");
+
+    let index = 0;
+
+    function typeEffect() {
+
+      if (index < text.length) {
+
+        typingElement.textContent += text.charAt(index);
+
+        index++;
+
+        setTimeout(typeEffect, 50);
+
+      }
+
+    }
+
+    window.onload = typeEffect;
+
+    // Scroll reveal animation
+
+    const sections = document.querySelectorAll("section");
+
+    const observer = new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add("show");
+
+        }
+
+      });
+
+    }, { threshold: 0.2 });
+
+    sections.forEach(section => {
+
+      observer.observe(section);
+
+    });
+
+    // Skill click alert
+
+    document.querySelectorAll('.skill').forEach(skill => {
+
+      skill.addEventListener('click', () => {
+
+        alert(`You clicked on ${skill.textContent} skill!`);
+
+      });
+
+    });
+
+  </script>
+
+</body>
+
+</html>
+<!-- partial -->
+  <script  src="./script.js"></script>
+
+</body>
+</html>
